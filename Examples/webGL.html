@@ -376,11 +376,11 @@
     canvas.requestPaint();
 
     const observer = new ResizeObserver(([entry]) => {
-      canvas.width = entry.devicePixelContentBoxSize[0].inlineSize;
-      canvas.height = entry.devicePixelContentBoxSize[0].blockSize;
-      canvas_css_width = entry.contentBoxSize[0].inlineSize;
-      canvas_css_height = entry.contentBoxSize[0].blockSize;
+      canvas.width = entry.contentRect.width * devicePixelRatio;
+      canvas.height = entry.contentRect.height * devicePixelRatio;
+      canvas_css_width = entry.contentRect.width;
+      canvas_css_height = entry.contentRect.height;
     });
-    observer.observe(canvas, {box: 'device-pixel-content-box'});
+    observer.observe(canvas);
   }
 </script>

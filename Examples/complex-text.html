@@ -44,8 +44,8 @@
   canvas.requestPaint(); // Request an initial paint event.
 
   const observer = new ResizeObserver(([entry]) => {
-    canvas.width = entry.devicePixelContentBoxSize[0].inlineSize;
-    canvas.height = entry.devicePixelContentBoxSize[0].blockSize;
+    canvas.width = entry.contentRect.width * devicePixelRatio;
+    canvas.height = entry.contentRect.height * devicePixelRatio;
   });
-  observer.observe(canvas, {box: 'device-pixel-content-box'});
+  observer.observe(canvas);
 </script>

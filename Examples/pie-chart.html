@@ -79,10 +79,9 @@
   };
   canvas.requestPaint(); // Request an initial paint event.
 
-  // Setup a resize observer to resize the canvas in response to dpr changes.
+  // Size the canvas grid to match the device scale factor.
   new ResizeObserver(([entry]) => {
-    const box = entry.devicePixelContentBoxSize[0];
-    canvas.width = box.inlineSize;
-    canvas.height = box.blockSize;
-  }).observe(canvas, {box: ['device-pixel-content-box']});
+    canvas.width = entry.contentRect.width * devicePixelRatio;
+    canvas.height = entry.contentRect.height * devicePixelRatio;
+  }).observe(canvas);
 </script>

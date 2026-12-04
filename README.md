@@ -73,10 +73,10 @@ On worker threads there is no synchronous access to DOM APIs. When updating elem
   };
 
   // Size the canvas grid to match the device scale factor.
-  new ResizeObserver((entries) => {
-    canvas.width = entries[0].devicePixelContentBoxSize[0].inlineSize;
-    canvas.height = entries[0].devicePixelContentBoxSize[0].blockSize;
-  }).observe(canvas, { box: 'device-pixel-content-box' });
+  new ResizeObserver(([entry]) => {
+    canvas.width = entry.contentRect.width * devicePixelRatio;
+    canvas.height = entry.contentRect.height * devicePixelRatio;
+  }).observe(canvas);
 </script>
 ```
 
